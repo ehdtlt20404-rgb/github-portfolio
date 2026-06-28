@@ -7,8 +7,17 @@ const LANG_COLORS = {
   Ruby: '#701516', Swift: '#ffac45', Kotlin: '#A97BFF', Dart: '#00B4AB',
 }
 
+const TOPIC_COLORS = {
+  nextjs: '#000000', react: '#61dafb', typescript: '#3178c6',
+  javascript: '#f1e05a', tailwindcss: '#06b6d4', 'vue': '#41b883',
+  python: '#3572A5', java: '#b07219', spring: '#6db33f',
+  docker: '#2496ed', kubernetes: '#326ce5', aws: '#ff9900',
+  leaflet: '#199900', 'public-data': '#8b5cf6', nodejs: '#339933',
+}
+
 export default function RepoCard({ repo }) {
   const updatedAt = new Date(repo.updated_at).toLocaleDateString('ko-KR', { year: 'numeric', month: 'short' })
+  const topics = repo.topics || []
 
   return (
     <a
@@ -16,6 +25,7 @@ export default function RepoCard({ repo }) {
       target="_blank"
       rel="noreferrer"
       className="block bg-[#161b22] border border-[#30363d] rounded-xl p-5 hover:border-blue-500 transition-all hover:shadow-lg hover:shadow-blue-900/20 group"
+      style={{ display: 'flex', flexDirection: 'column' }}
     >
       <div className="flex items-start justify-between mb-2">
         <h3 className="text-blue-400 font-semibold group-hover:underline truncate pr-2">{repo.name}</h3>
@@ -26,13 +36,26 @@ export default function RepoCard({ repo }) {
         <p className="text-gray-400 text-sm mb-3 line-clamp-2">{repo.description}</p>
       )}
 
+      {/* Topics 뱃지 */}
+      {topics.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 10 }}>
+          {topics.slice(0, 6).map(t => (
+            <span key={t} style={{
+              fontSize: 10, fontWeight: 600, padding: '2px 7px', borderRadius: 20,
+              background: TOPIC_COLORS[t] ? `${TOPIC_COLORS[t]}22` : 'rgba(255,255,255,0.07)',
+              color: TOPIC_COLORS[t] || '#94a3b8',
+              border: `1px solid ${TOPIC_COLORS[t] ? `${TOPIC_COLORS[t]}44` : 'rgba(255,255,255,0.1)'}`,
+            }}>
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
+
       <div className="flex items-center gap-4 text-xs text-gray-500 mt-auto">
         {repo.language && (
           <span className="flex items-center gap-1">
-            <span
-              className="w-2.5 h-2.5 rounded-full"
-              style={{ background: LANG_COLORS[repo.language] || '#888' }}
-            />
+            <span className="w-2.5 h-2.5 rounded-full" style={{ background: LANG_COLORS[repo.language] || '#888' }} />
             {repo.language}
           </span>
         )}

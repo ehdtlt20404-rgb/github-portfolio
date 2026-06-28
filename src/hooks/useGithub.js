@@ -36,14 +36,29 @@ export function useGithub() {
 
       const nonForkRepos = repos.filter(r => !r.fork)
 
-      // 레포별 실제 언어 바이트 수 병렬 조회
-      const langResults = await Promise.all(
-        nonForkRepos.map(r =>
-          fetch(`${BASE}/repos/${username}/${r.name}/languages`)
-            .then(res => res.ok ? res.json() : {})
-            .catch(() => ({}))
-        )
-      )
+      // 레포별 언어 바이트 + topics 병렬 조회
+      const [langResults, topicsResults] = await Promise.all([
+        Promise.all(
+          nonForkRepos.map(r =>
+            fetch(`${BASE}/repos/${username}/${r.name}/languages`)
+              .then(res => res.ok ? res.json() : {})
+              .catch(() => ({}))
+          )
+        ),
+        Promise.all(
+          nonForkRepos.map(r =>
+            fetch(`${BASE}/repos/${username}/${r.name}/topics`, {
+              headers: { Accept: 'application/vnd.github.mercy-preview+json' }
+            })
+              .then(res => res.ok ? res.json() : { names: [] })
+              .then(d => d.names || [])
+              .catch(() => [])
+          )
+        ),
+      ])
+
+      // topics를 레포에 주입
+      nonForkRepos.forEach((r, i) => { r.topics = topicsResults[i] })
 
       // 전체 바이트 합산
       const langBytes = {}
