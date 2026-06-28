@@ -2,66 +2,75 @@ import { MapPin, Link2, Users, BookOpen, ExternalLink } from 'lucide-react'
 
 export default function Profile({ user, totalStars, totalForks }) {
   return (
-    <div className="flex flex-col items-center text-center gap-5">
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 20 }}>
       {/* 아바타 */}
-      <div className="relative">
-        <img
-          src={user.avatar_url}
-          alt={user.login}
-          className="w-32 h-32 rounded-full border-4 border-[#30363d] shadow-xl shadow-black/40"
-        />
+      <div style={{ position: 'relative' }}>
+        <div style={{ padding: 3, background: 'linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899)', borderRadius: '50%' }}>
+          <img
+            src={user.avatar_url}
+            alt={user.login}
+            style={{ width: 100, height: 100, borderRadius: '50%', border: '3px solid #0d1117', display: 'block' }}
+          />
+        </div>
         <a
           href={user.html_url}
           target="_blank"
           rel="noreferrer"
-          className="absolute -bottom-1 -right-1 bg-[#238636] rounded-full p-1.5 hover:bg-[#2ea043] transition-colors"
+          style={{
+            position: 'absolute', bottom: 2, right: 2,
+            background: '#238636', borderRadius: '50%', padding: 5,
+            display: 'flex', border: '2px solid #0d1117',
+          }}
         >
-          <ExternalLink size={14} className="text-white" />
+          <ExternalLink size={11} color="white" />
         </a>
       </div>
 
       {/* 이름 */}
       <div>
-        <h1 className="text-3xl font-bold text-white mb-1">{user.name || user.login}</h1>
-        <p className="text-gray-400">@{user.login}</p>
+        <h1 style={{ fontSize: 28, fontWeight: 900, color: 'white', letterSpacing: '-0.5px', marginBottom: 4 }}>
+          {user.name || user.login}
+        </h1>
+        <span style={{ fontSize: 13, color: '#475569', background: 'rgba(255,255,255,0.05)', borderRadius: 20, padding: '3px 12px', border: '1px solid rgba(255,255,255,0.07)' }}>
+          @{user.login}
+        </span>
       </div>
 
-      {/* bio */}
       {user.bio && (
-        <p className="text-gray-300 max-w-md leading-relaxed">{user.bio}</p>
+        <p style={{ color: '#94a3b8', fontSize: 14, maxWidth: 380, lineHeight: 1.65 }}>{user.bio}</p>
       )}
 
       {/* 메타 정보 */}
-      <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-400">
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, fontSize: 12, color: '#64748b' }}>
         {user.location && (
-          <span className="flex items-center gap-1.5"><MapPin size={14} className="text-blue-400" />{user.location}</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'rgba(255,255,255,0.04)', borderRadius: 20, padding: '4px 10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <MapPin size={12} color="#60a5fa" />{user.location}
+          </span>
         )}
         {user.blog && (
-          <a href={user.blog} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors">
-            <Link2 size={14} />{user.blog.replace(/^https?:\/\//, '')}
+          <a href={user.blog} target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 5, color: '#60a5fa', textDecoration: 'none', background: 'rgba(59,130,246,0.08)', borderRadius: 20, padding: '4px 10px', border: '1px solid rgba(59,130,246,0.15)' }}>
+            <Link2 size={12} />{user.blog.replace(/^https?:\/\//, '')}
           </a>
         )}
-        <span className="flex items-center gap-1.5">
-          <Users size={14} className="text-purple-400" />
-          {user.followers} followers · {user.following} following
+        <span style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'rgba(255,255,255,0.04)', borderRadius: 20, padding: '4px 10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <Users size={12} color="#c084fc" />{user.followers} followers
         </span>
-        <span className="flex items-center gap-1.5">
-          <BookOpen size={14} className="text-green-400" />
-          {user.public_repos} repos
+        <span style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'rgba(255,255,255,0.04)', borderRadius: 20, padding: '4px 10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <BookOpen size={12} color="#4ade80" />{user.public_repos} repos
         </span>
       </div>
 
       {/* 통계 카드 */}
-      <div className="flex gap-4 mt-2">
+      <div style={{ display: 'flex', gap: 10 }}>
         {[
-          { label: '총 스타', value: totalStars, icon: '⭐', color: 'from-yellow-500/20 to-yellow-600/10 border-yellow-500/30' },
-          { label: '총 포크', value: totalForks, icon: '🍴', color: 'from-blue-500/20 to-blue-600/10 border-blue-500/30' },
-          { label: '공개 레포', value: user.public_repos, icon: '📦', color: 'from-green-500/20 to-green-600/10 border-green-500/30' },
-        ].map(({ label, value, icon, color }) => (
-          <div key={label} className={`bg-gradient-to-b ${color} border rounded-xl px-5 py-3 text-center min-w-[90px]`}>
-            <div className="text-lg mb-0.5">{icon}</div>
-            <div className="text-2xl font-bold text-white">{value}</div>
-            <div className="text-xs text-gray-400 mt-0.5">{label}</div>
+          { label: '총 스타', value: totalStars, icon: '⭐', grad: 'linear-gradient(135deg, rgba(234,179,8,0.15), rgba(234,179,8,0.05))', border: 'rgba(234,179,8,0.2)', color: '#fbbf24' },
+          { label: '총 포크', value: totalForks, icon: '🍴', grad: 'linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05))', border: 'rgba(59,130,246,0.2)', color: '#60a5fa' },
+          { label: '공개 레포', value: user.public_repos, icon: '📦', grad: 'linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05))', border: 'rgba(34,197,94,0.2)', color: '#4ade80' },
+        ].map(({ label, value, icon, grad, border, color }) => (
+          <div key={label} style={{ background: grad, border: `1px solid ${border}`, borderRadius: 16, padding: '14px 20px', textAlign: 'center', minWidth: 90 }}>
+            <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>
+            <div style={{ fontSize: 24, fontWeight: 900, color, letterSpacing: '-0.5px' }}>{value}</div>
+            <div style={{ fontSize: 11, color: '#64748b', marginTop: 2, fontWeight: 600 }}>{label}</div>
           </div>
         ))}
       </div>
