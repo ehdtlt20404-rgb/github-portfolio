@@ -80,12 +80,9 @@ export function useGithub() {
         .slice(0, 8)
         .map(([name, bytes]) => ({ name, count: bytes, pct: Math.round((bytes / total) * 100) }))
 
-      // 주요 프로젝트
+      // 주요 프로젝트 - 마지막 커밋(pushed_at) 기준 정렬
       const topRepos = nonForkRepos
-        .sort((a, b) => {
-          const score = r => r.stargazers_count * 3 + (r.watchers_count || 0)
-          return score(b) - score(a) || new Date(b.updated_at) - new Date(a.updated_at)
-        })
+        .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
         .slice(0, 6)
 
       const totalStars = repos.reduce((s, r) => s + r.stargazers_count, 0)
